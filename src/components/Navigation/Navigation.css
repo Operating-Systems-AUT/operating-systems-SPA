@@ -1,0 +1,51 @@
+.navigation {
+    height: 10%;
+}
+
+.navigation-bar {
+    height: 70%;
+    width: 60%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 auto;
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+    border-radius: 12px;
+    -webkit-border-radius: 12px;
+    -moz-border-radius: 12px;
+    -ms-border-radius: 12px;
+    -o-border-radius: 12px;
+    padding: 0.25rem;
+}
+
+.navigation-logo-container {
+    font-size: 1.25rem;
+}
+
+.navigation-list {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.25rem; 
+}
+
+.navigation-list > li {
+    cursor: pointer;
+    transition: all 200ms ease-in;
+    -webkit-transition: all 200ms ease-in;
+    -moz-transition: all 200ms ease-in;
+    -ms-transition: all 200ms ease-in;
+    -o-transition: all 200ms ease-in;
+}
+
+.navigation-list > li:hover {
+    transform: scale(1.05);
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    -o-transform: scale(1.05);
+    color: var(--hover-primary);
+}
