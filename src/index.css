@@ -1,0 +1,23 @@
+* , *::after , *::before {
+  box-sizing: border-box;
+
+}
+
+:root {
+  --bg-primary: #000000;
+  --text-primary: #EFECE3;
+
+}
+
+#root {
+  height: 100%;
+}
+
+body {
+  height: 100vh;
+  margin:  0;
+  background-color: var(--bg-primary);
+  color:  var(--text-primary);
+  /* font-family:  'Courier New', Courier, monospace; */
+  font-family:  "Poppins";
+}
