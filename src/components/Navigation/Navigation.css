@@ -41,7 +41,7 @@
     -o-transition: all 200ms ease-in;
 }
 
-.navigation-list > li:hover {
+.navigation-list > li:hover , .active-nav {
     transform: scale(1.05);
     -webkit-transform: scale(1.05);
     -moz-transform: scale(1.05);
