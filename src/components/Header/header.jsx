@@ -8,7 +8,7 @@ export default function Header() {
             <ul className="header-list">
                 <li>
                     <FaCat id="main-logo" />
-                    <span>AmirKabir</span>
+                    <span>AntiFrogs</span>
                 </li>
             </ul>
         </header>
