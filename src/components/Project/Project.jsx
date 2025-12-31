@@ -48,11 +48,15 @@ function ProjectInfo({projectName , projectStack , projectRepo = null , liveDemo
 
 function ProjectTimeline({projectPhases}) {
     return(
-        <div className="project-timeline">
-            {
-                projectPhases.map((phase , index) => <ProjectPhase phaseName={phase.name} phaseNumber={index + 1} phaseDate={phase.date} phaseRepo={phase.repo} /> )
+        <>
+            {projectPhases && 
+                <div className="project-timeline">
+                {
+                    projectPhases.map((phase , index) => <ProjectPhase phaseName={phase.name} phaseNumber={index + 1} phaseDate={phase.date} phaseRepo={phase.repo} /> )
+                }
+                </div>
             }
-        </div>
+        </>
     )
 
 }
