@@ -1,10 +1,17 @@
 .navigation {
-    height: 10%;
+    height: 3rem;
+    position: fixed;
+    right: 50%;
+    transform: translateX(50%);
+    -webkit-transform: translateX(50%);
+    -moz-transform: translateX(50%);
+    -ms-transform: translateX(50%);
+    -o-transform: translateX(50%);
 }
 
 .navigation-bar {
-    height: 70%;
-    width: 60%;
+    height: 100%;
+    width: 100%;
     display: flex;
     justify-content: space-around;
     align-items: center;
@@ -17,7 +24,7 @@
     -moz-border-radius: 12px;
     -ms-border-radius: 12px;
     -o-border-radius: 12px;
-    padding: 0.25rem;
+    padding: 0.25rem 1.5rem;
 }
 
 .navigation-logo-container {
