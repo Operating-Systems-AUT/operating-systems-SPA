@@ -5,6 +5,11 @@
     display: flex;
     flex-direction: column;
     gap: 4rem;
-    overflow: auto;
+    margin-bottom: 5rem;
 }
 
+.projects-container > h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-top: 0.5rem;
+}

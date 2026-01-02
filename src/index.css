@@ -10,7 +10,8 @@
   --surface-primary: #111827;
   --border-primary: rgba(255, 255, 255, 0.1);
   --hover-primary: #ED985F;
-  --button-primary: #FF6500
+  --button-primary: #FF6500;
+  --button-secondary: #3D8D7A;
 }
 
 #root {
@@ -18,7 +19,7 @@
 }
 
 body {
-  height: 100vh;
+  height: 100%;
   margin:  0;
   background-color: var(--bg-primary);
   color:  var(--text-primary);
