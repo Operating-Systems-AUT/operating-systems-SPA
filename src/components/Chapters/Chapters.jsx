@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Chapters.css"
 import { FaChevronDown } from "react-icons/fa6";
 import { FaChevronUp } from "react-icons/fa";
@@ -12,7 +12,7 @@ export default function Chapters({chapters}) {
     return (
         <div className="chapters-containers"> 
                 {
-                    chapters.map((chapter) => <Chapter chapterNumber={chapter.number} chapterName={chapter.name} chapterSlides={chapter.slides} chapterAssignments={chapter.assignments} /> )
+                    chapters.map((chapter) => <Chapter chapterNumber={chapter.number} chapterName={chapter.name} chapterSlides={chapter.slides} chapterAssignments={chapter.assignments} chapterAttachments={chapter.attachments} /> )
                 }
 
         </div>
@@ -20,8 +20,13 @@ export default function Chapters({chapters}) {
 }
 
 
-function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignments}) {
+function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignments , chapterAttachments}) {
     const [isCollapsed , setIsCollapsed] = useState([true , true])
+    const [attachmentSize , setAttachmentSize] = useState(null);
+
+    useEffect( () => {
+        getFileSize(chapterAttachments).then(setAttachmentSize);
+    } , [chapterAttachments]);
 
     return(
         <div className="chapter-container">
@@ -44,12 +49,14 @@ function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignme
                     <>
                         <div className="chapter-slides-content">
                             {
-                                chapterSlides.map((slide) => <Slide slideName={slide.name} slideSize={2} slideDesc={slide.desc} /> )
+                                chapterSlides.map((slide) => <Slide slideName={slide.name} slideDesc={slide.desc} slideUrl={slide.url} /> )
                             }
                         </div>
-                        <div className="attachments-container">
-                            <button>Attachments<IoDocumentAttach/></button>
-                        </div>
+                        {attachmentSize &&
+                            <div className="attachments-container" onClick={() => downloadFiles(`${chapterName}-attachment` , chapterAttachments) } >
+                                <button>Attachments ({formatBytes(attachmentSize)}) <IoDocumentAttach/></button>
+                            </div>
+                        }
                     </>
                 }
             </div>
@@ -67,7 +74,7 @@ function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignme
                 {!isCollapsed[1] && 
                     <div className="chapter-assignments-content">
                         {
-                            chapterAssignments.map((assignment) => <Assignment assignmentName={assignment.name}/>)
+                            chapterAssignments.map((assignment) => <Assignment assignmentName={assignment.name} assignmentRepo={assignment.repo} />)
                         }
                     </div>
                 }
@@ -78,13 +85,20 @@ function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignme
 }
 
 
-function Slide({slideName , slideSize , slideDesc}) {
+function Slide({slideName , slideDesc , slideUrl}) {
+    const [size , setSize] = useState(null);
+
+    useEffect( () => {
+        getFileSize(slideUrl).then(setSize);
+    } , [slideUrl]);
+
+
     return (
         <div className="slide-container">
             <p className="slide-name">{slideName}</p>
-            <span className="slide-size" >{slideSize}MB</span>
+            <span className="slide-size" >{formatBytes(size)}</span>
             <span className="slide-desc" >{slideDesc}</span>
-            <button className="slide-download-btn" >
+            <button className="slide-download-btn"  onClick={() => downloadSlides(slideName , slideUrl)}>
                 <span>Download</span>
                 <FaDownload />
             </button>
@@ -93,11 +107,15 @@ function Slide({slideName , slideSize , slideDesc}) {
 }
 
 
-function Assignment({assignmentName}) {
+function Assignment({assignmentName , assignmentRepo }) {
+    function goToAssignmentRepo() {
+        if(assignmentRepo) window.open(assignmentRepo, "_blank", "noopener,noreferrer");
+    }
+
     return(
         <div className="assignment-container">
             <p className="assignment-name">{assignmentName}</p>
-            <button className="assignment-repo" >
+            <button className="assignment-repo" onClick={goToAssignmentRepo} >
                 <span>Repository</span>
                 <FaGithub />
             </button>
@@ -106,3 +124,30 @@ function Assignment({assignmentName}) {
 }
 
 
+function downloadFiles(name , url) {
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click()
+    document.body.removeChild(a);
+}
+
+async function getFileSize(url) {
+    const res = await fetch(url , {method: "HEAD"});
+    if (!res.ok) return null;
+    const length = res.headers.get("content-length");
+    return length ? Number(length) : null;
+}
+
+
+function formatBytes(bytes) {
+  if (!bytes) return "";
+  const units = ["B", "KB", "MB", "GB"];
+  let i = 0;
+  while (bytes >= 1024 && i < units.length - 1) {
+    bytes /= 1024;
+    i++;
+  }
+  return `${bytes.toFixed(1)} ${units[i]}`;
+}
