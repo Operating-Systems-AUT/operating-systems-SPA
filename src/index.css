@@ -7,6 +7,7 @@
 :root {
   --bg-primary: #000000;
   --text-primary: #EFECE3;
+  --text-secondary: #9CA3AF;
   --surface-primary: #111827;
   --border-primary: rgba(255, 255, 255, 0.1);
   --hover-primary: #ED985F;

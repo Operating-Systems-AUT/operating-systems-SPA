@@ -1,0 +1,111 @@
+.members-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5rem;
+    margin-bottom: 4rem;
+}
+
+
+.memeber-container {
+    width: 15rem;
+    border-radius: 15px;
+    -webkit-border-radius: 15px;
+    -moz-border-radius: 15px;
+    -ms-border-radius: 15px;
+    -o-border-radius: 15px;
+    overflow: hidden;
+    background-color: var(--surface-primary);
+    border: 1px solid var(--border-primary);
+}
+
+.member-image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;   
+    overflow: hidden;
+    position: relative;
+}
+
+.member-bio {
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(16px);
+    top: 0;
+    left: 0;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+    overflow: auto;
+    opacity: 0;
+    transition: all 300ms ease-in;
+    -webkit-transition: all 300ms ease-in;
+    -moz-transition: all 300ms ease-in;
+    -ms-transition: all 300ms ease-in;
+    -o-transition: all 300ms ease-in;
+}
+
+.show-member-bio {
+    opacity: 1 !important;
+}
+
+
+
+.member-image-container > img {
+    width: 100%;
+    height: 100%;
+}   
+
+.member-info {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.member-info-name {
+    font-size: 1.2rem;
+}
+
+.member-info-role {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.member-info-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.member-info-linkedin {
+    color: #5A7ACD;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+
+.member-info-bio {
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.25rem;
+    transition: all 100ms ease-in;
+    -webkit-transition: all 100ms ease-in;
+    -moz-transition: all 100ms ease-in;
+    -ms-transition: all 100ms ease-in;
+    -o-transition: all 100ms ease-in;
+}
+
+.member-info-bio:hover {
+    color: var(--hover-primary);
+    transform: scale(1.05);
+    -webkit-transform: scale(1.05);
+    -moz-transform: scale(1.05);
+    -ms-transform: scale(1.05);
+    -o-transform: scale(1.05);
+}

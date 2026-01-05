@@ -16,7 +16,7 @@
     display: flex;
     justify-content: space-around;
     align-items: center;
-    gap: 1rem;
+    gap: 4rem;
     margin: 0 auto;
     background-color: var(--surface-primary);
     border: 1px solid var(--border-primary);
