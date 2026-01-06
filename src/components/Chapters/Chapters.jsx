@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./Chapters.css"
 import { FaChevronDown } from "react-icons/fa6";
 import { FaChevronUp } from "react-icons/fa";
@@ -12,7 +12,7 @@ export default function Chapters({chapters}) {
     return (
         <div className="chapters-containers"> 
                 {
-                    chapters.map((chapter) => <Chapter chapterNumber={chapter.number} chapterName={chapter.name} chapterSlides={chapter.slides} chapterAssignments={chapter.assignments} chapterAttachments={chapter.attachments} /> )
+                    chapters.map((chapter) => <Chapter key={chapter.id} chapterNumber={chapter.number} chapterName={chapter.name} chapterSlides={chapter.slides} chapterAssignments={chapter.assignments} chapterAttachments={chapter.attachments} /> )
                 }
 
         </div>
@@ -49,7 +49,7 @@ function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignme
                     <>
                         <div className="chapter-slides-content">
                             {
-                                chapterSlides.map((slide) => <Slide slideName={slide.name} slideDesc={slide.desc} slideUrl={slide.url} /> )
+                                chapterSlides.map((slide) => <Slide key={slide.id} slideName={slide.name} slideDesc={slide.desc} slideUrl={slide.url} /> )
                             }
                         </div>
                         {attachmentSize &&
@@ -74,7 +74,7 @@ function Chapter({chapterNumber , chapterName  , chapterSlides , chapterAssignme
                 {!isCollapsed[1] && 
                     <div className="chapter-assignments-content">
                         {
-                            chapterAssignments.map((assignment) => <Assignment assignmentName={assignment.name} assignmentRepo={assignment.repo} />)
+                            chapterAssignments.map((assignment) => <Assignment key={assignment.id} assignmentName={assignment.name} assignmentRepo={assignment.repo} />)
                         }
                     </div>
                 }
@@ -98,8 +98,8 @@ function Slide({slideName , slideDesc , slideUrl}) {
             <p className="slide-name">{slideName}</p>
             <span className="slide-size" >{formatBytes(size)}</span>
             <span className="slide-desc" >{slideDesc}</span>
-            <button className="slide-download-btn"  onClick={() => downloadSlides(slideName , slideUrl)}>
-                <span>Download</span>
+            <button className="slide-download-btn" onClick={() => downloadFiles(slideName , slideUrl)} >
+                <span>Download </span>
                 <FaDownload />
             </button>
         </div>

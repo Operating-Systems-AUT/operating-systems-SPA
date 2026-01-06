@@ -226,3 +226,104 @@
     -ms-transform: scale(1.05);
     -o-transform: scale(1.05);
 }
+
+
+
+@media screen and (max-width: 930px) {
+
+    .slide-container , .assignment-container {
+        font-size: 0.9rem;
+    }
+
+    .slide-download-btn , .assignment-repo , .attachments-container > button{ 
+        font-size: 0.9rem;
+    }
+
+    .attachments-container > button {
+        font-size: 0.9rem;
+    }
+
+    .slide-download-btn > span , .assignment-repo > span {
+        font-size: 0.8rem;
+    }
+    
+}
+
+@media screen and (max-width: 820px) {
+    .slide-name , .assignment-name {
+        margin-left: 3rem;
+    }
+
+    .slide-name::before , .assignment-name::before {
+        width: 2rem;
+        left: -3rem;
+    }
+}
+
+
+@media screen and (max-width: 700px) {
+    .slide-desc {
+        display: none;
+    }
+}
+
+
+@media screen and (max-width: 540px) {
+    .attachments-container > button {
+        font-size: 0.8rem;
+    }
+}
+
+
+@media screen and (max-width: 500px) {
+    .slide-name , .assignment-name {
+        margin-left: 2.5rem;
+    }
+
+    .slide-name::before , .assignment-name::before {
+        width: 1.5rem;
+        left: -2.5rem;
+    }     
+
+    .slide-download-btn , .assignment-repo , .attachments-container > button{ 
+        font-size: 0.8rem;
+    }
+
+    .slide-size {
+        display: none;
+    }
+
+    .chapter-header {
+        padding: 1rem 0.75rem;
+        font-size: 0.9rem;
+    }
+
+    .chapter-slides-header , .chapter-assignments-header {
+        padding: 1rem 0.75rem;
+        padding-left: 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+
+@media screen and (max-width: 400px) {
+    
+    .slide-name , .assignment-name {
+        margin-left: 1.75rem;
+    }
+
+    .slide-name::before , .assignment-name::before {
+        width: 0.75rem;
+        left: -1.75rem;
+    }     
+
+    .slide-container , .assignment-container {
+        gap: 0.75rem; 
+        flex-wrap: wrap;
+    }
+
+    .slide-download-btn , .assignment-repo , .attachments-container > button {
+        gap: 0.25rem;
+        margin-left: auto;
+    }
+}

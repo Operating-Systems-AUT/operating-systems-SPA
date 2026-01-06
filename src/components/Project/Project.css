@@ -32,6 +32,7 @@
     display: flex;
     justify-content: start;
     align-items: center;
+    flex-wrap: wrap;
     gap: 1rem; 
 }
 
@@ -45,6 +46,7 @@
     display: flex;
     justify-content: start;
     align-items: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
@@ -58,6 +60,7 @@
     -moz-border-radius: 5px;
     -ms-border-radius: 5px;
     -o-border-radius: 5px;
+    min-width: min-content;
 }
 
 
@@ -174,9 +177,6 @@
     -o-transform: translateX(-50%);
     width: 100%;
     text-align: center;
-}
-
-.project-timeline-phase > span {
     bottom: -35%;
 }
 
@@ -189,3 +189,117 @@
     -o-transform: scale(1.75);
     box-shadow: rgba(255, 101, 0, 0.35) 0px 54px 55px, rgba(255, 101, 0, 0.17) 0px -12px 30px, rgba(255, 101, 0, 0.17) 0px 4px 6px, rgba(255, 101, 0, 0.23) 0px 12px 13px, rgba(255, 101, 0, 0.12) 0px -3px 5px;
 }   
+
+
+
+@media screen and (max-width: 1000px) { 
+    .project-stack > ul > li {
+        font-size: 0.9rem;
+    }
+
+    .project-stack > p {
+        font-size: 1rem;
+    }
+
+    .project-info-desc {
+        font-size: 0.85rem;
+    }
+
+    .project-title {
+        font-size: 2.25rem;
+    }
+
+
+}
+
+@media screen and (max-width: 720px) { 
+    .project-info {
+        flex-direction: column;
+    }
+    .project-info > div {
+        width: 80%;
+        margin: 0 auto;
+    }
+}
+
+@media screen and (max-width: 670px) { 
+    .project-phase-container {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .line {
+        width: 2px;
+        height: 3rem;
+    }
+
+
+    .project-phase-container {
+        margin: 0;
+    }
+
+    .project-timeline-phase > span {
+        left: auto;
+        transform: translate(0 , 50%);
+        -webkit-transform: translate(0 , 50%);
+        -moz-transform: translate(0 , 50%);
+        -ms-transform: translate(0 , 50%);
+        -o-transform: translate(0 , 50%);
+        bottom: 50%;
+        right: -110%;
+    }
+
+    .project-timeline {
+        padding: 1rem 0;    
+    } 
+
+}
+
+@media screen and (max-width: 550px) { 
+    .project-info > div {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 450px) { 
+    .project-timeline-phase:hover {
+        transform: scale(1.5);
+        -webkit-transform: scale(1.5);
+        -moz-transform: scale(1.5);
+        -ms-transform: scale(1.5);
+        -o-transform: scale(1.5);
+}   
+}
+
+@media screen and (max-width: 400px) { 
+    .project-info > div {
+        width: 100%;
+    }
+
+    .project-stack > ul > li {
+        font-size: 0.85rem;
+    }
+
+    .project-stack > p {
+        font-size: 0.9rem;
+    }
+
+    .project-info-desc {
+        font-size: 0.8rem;
+    }
+
+    .project-title {
+        font-size: 2rem;
+    }
+}
+
+
+@media screen and (max-width: 360px) { 
+    .project-timeline-phase:hover {
+        transform: scale(1.3);
+        -webkit-transform: scale(1.3);
+        -moz-transform: scale(1.3);
+        -ms-transform: scale(1.3);
+        -o-transform: scale(1.3);
+}   
+}

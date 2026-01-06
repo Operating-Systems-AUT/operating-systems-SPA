@@ -14,3 +14,29 @@
     text-align: center;
 }
 
+@media screen and (max-width: 1200px) {
+    .resources-container {
+        width: 80%;
+    }   
+    
+}
+
+@media screen and (max-width: 1050px) {
+    .resources-container {
+        width: 90%;
+    }   
+    
+}
+
+@media screen and (max-width: 820px) {
+    .resources-container {
+        width: 95%;
+    }   
+    
+}
+@media screen and (max-width: 700px) {
+    .resources-container {
+        width: 100%;
+    }   
+    
+}
